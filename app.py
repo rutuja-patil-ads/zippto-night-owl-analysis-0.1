@@ -7,12 +7,11 @@ from pathlib import Path
 st.set_page_config(page_title="Zippto Night Owl", layout="wide")
 st.title("Zippto Night Owl: are late-night orders making or losing money?")
 st.caption("Cleaned delivered orders since 28 Sep 2026 · IST · Contribution margin follows the supplied cost-sheet formula.")
-
-DATA = Path(__file__).parent / "outputs" / "dashboard_orders.csv"
+DATA = Path(__file__).parent / "dashboard_orders.zip"
 
 @st.cache_data
 def load_data():
-    df = pd.read_csv(DATA, parse_dates=["created_ist"])
+    df = pd.read_csv(DATA, compression="zip", parse_dates=["created_ist"]) 
     df["week"] = df["week"].astype(str)
     df["hour_band"] = df["hour_band"].astype(str)
     df["city"] = df["city"].astype(str)
