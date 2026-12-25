@@ -1,0 +1,15 @@
+issue,rows,fix_or_check
+Raw order rows,340249,Starting population
+Duplicate order rows removed,3702,Deduplicate by order_id; prefer app row
+Deduplicated unique order IDs,336547,One canonical row retained per order_id
+Non-test deduplicated rows,335647,Exclude unique test orders
+Unknown customer IDs in raw rows,917,All should be flagged is_test=true; verify before exclusion
+Exact duplicate rows,1133,Subset of duplicate order rows
+UTC-stamped raw rows,102224,Convert Z timestamps from UTC to IST
+Non-canonical city rows (raw),102359,Trim and map aliases to four canonical cities
+Non-canonical city rows (dedup),101205,Unique order rows affected after dedup
+Unique test orders excluded,900,Exclude is_test=true
+Refund rows after dedup,10005,Link negative rows to delivered order using -R suffix
+Unmatched refund rows,0,All refunds should link to delivered orders
+Cancelled rows excluded,8661,Exclude from delivered population
+Delivered rows missing delivered_minutes,0,No missing values among delivered orders

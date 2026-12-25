@@ -1,0 +1,39 @@
+{
+  "clean_delivered_all_weeks": 316981,
+  "since_launch_delivered": 173726,
+  "night_orders": 29343,
+  "night_cm_per_order": -21.521774515216574,
+  "day_cm_per_order": 97.17427785265578,
+  "night_store_cost_total": 2060800.0,
+  "zero_order_store_nights": 0,
+  "experiment": {
+    "free_delivery_users": 21098,
+    "control_users": 20902,
+    "free_delivery_orders_per_user": 0.74670584889563,
+    "control_orders_per_user": 0.6501291742416994,
+    "lift_pct": 14.854997818945147,
+    "frequency_diff_ci95": [
+      0.06696001601422705,
+      0.12619333329363416
+    ],
+    "frequency_p_value": 1.6609750493178342e-10,
+    "conversion_diff": 0.0035309975322002363,
+    "conversion_ci95": [
+      -0.004307193715275033,
+      0.011369188779675505
+    ],
+    "conversion_p_value": 0.37726161867984087,
+    "aov_diff_ci95": [
+      -6.44798170561656,
+      5.557939745382744
+    ],
+    "aov_p_value": 0.8844623442198324,
+    "cm_per_assigned_user_diff_ci95": [
+      -20.49997389469436,
+      -17.842137081935913
+    ],
+    "cm_per_assigned_user_p_value": 4.880992627371461e-174,
+    "prelaunch_balance_p_value": 0.8256813902954211,
+    "city_balance_p_value": 0.4924894781041237
+  }
+}
