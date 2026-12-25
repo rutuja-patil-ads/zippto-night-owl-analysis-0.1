@@ -1,0 +1,13 @@
+question,metric,answer,query
+Q1,Delivered orders after cleaning,"316,981",SELECT COUNT(*) FROM clean_delivered;
+Q2,Net GMV by city,"Bengaluru: ₹32,123,771.74; Mumbai: ₹29,164,027.49; Gurugram: ₹17,017,372.66; Hyderabad: ₹16,815,852.52","SELECT city_clean, SUM(net_gmv) FROM since_launch GROUP BY 1 ORDER BY 2 DESC;"
+Q3,Night order share,16.89%,SELECT 100.0*COUNT(*) FILTER (WHERE is_night)/COUNT(*) FROM since_launch;
+Q4,Night/day AOV,Night ₹475.08; Day ₹575.30,"SELECT is_night, AVG(gmv) FROM since_launch GROUP BY 1;"
+Q5,Night/day on-time,Night 80.31%; Day 66.58%,"SELECT is_night, AVG((delivered_minutes<=promised_minutes)::int) FROM since_launch GROUP BY 1;"
+Q6,Night/day contribution margin,Night ₹-21.52; Day ₹97.17,"SELECT 'Night',(SUM(pre_store_margin)-(SELECT SUM(store_cost) FROM night_store_nights))/COUNT(*) FROM since_launch WHERE is_night UNION ALL SELECT 'Day',AVG(pre_store_margin) FROM since_launch WHERE NOT is_night;"
+Q7,Worst city night margin,Hyderabad: ₹-52.14/order,"WITH night_margin AS (SELECT city_clean,SUM(pre_store_margin) pre_store_total,COUNT(*) night_orders FROM since_launch WHERE is_night GROUP BY 1), city_cost AS (SELECT city,SUM(store_cost) store_cost_total FROM night_store_nights GROUP BY 1) SELECT m.city_clean,(m.pre_store_total-COALESCE(c.store_cost_total,0))/m.night_orders FROM night_margin m LEFT JOIN city_cost c ON c.city=m.city_clean ORDER BY 2 ASC LIMIT 1;"
+Q8,Night repeat rate,85.72%,"SELECT 100.0*COUNT(*) FILTER (WHERE n>=2)/COUNT(*) FROM (SELECT customer_id,COUNT(*) n FROM night_orders GROUP BY 1) x;"
+Q9,Night/day refund rate,Night 2.72%; Day 1.81%,"SELECT is_night, 100.0*ABS(SUM(refund_gmv))/SUM(gmv) FROM since_launch GROUP BY 1;"
+Q10,Duplicate order rows removed,"3,702",SELECT COUNT(*)-COUNT(DISTINCT order_id) FROM raw_orders;
+Q11,Raw UTC timestamp rows,"102,224","SELECT COUNT(*) FROM raw_orders WHERE RIGHT(created_at,1)='Z';"
+Q12,Night orders per assigned user,Free 0.7467; Control 0.6501; lift 14.85%,"WITH per_user AS (SELECT a.customer_id,a.experiment_group,COUNT(o.order_id) AS night_orders FROM experiment_assignment a LEFT JOIN since_launch o ON o.customer_id=a.customer_id AND o.is_night GROUP BY 1,2), rates AS (SELECT experiment_group,AVG(night_orders::numeric) AS orders_per_assigned_user FROM per_user GROUP BY 1) SELECT MAX(orders_per_assigned_user) FILTER (WHERE experiment_group='free_delivery') AS free_delivery_orders_per_user,MAX(orders_per_assigned_user) FILTER (WHERE experiment_group='control') AS control_orders_per_user,100.0*(MAX(orders_per_assigned_user) FILTER (WHERE experiment_group='free_delivery')/MAX(orders_per_assigned_user) FILTER (WHERE experiment_group='control')-1) AS lift_pct FROM rates;"
